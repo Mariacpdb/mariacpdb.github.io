@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Maria Clara | Programadora Python e IA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050712;
+      --bg-alt: #0b0f1f;
+      --accent: #5b8dff;
+      --accent-soft: rgba(91, 141, 255, 0.12);
+      --text: #f5f5f7;
+      --text-muted: #a0a3b1;
+      --border: #1c2135;
+      --tag-bg: #151a2b;
+      --tag-border: #262c46;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #141a33 0, #050712 40%, #02030a 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 24px 24px 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(91, 141, 255, 0.08), rgba(9, 9, 18, 0.92));
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      margin-bottom: 28px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .name-block h1 {
+      font-size: 2rem;
+      letter-spacing: 0.03em;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(5, 10, 30, 0.9);
+      border: 1px solid rgba(91, 141, 255, 0.5);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #3cf28f;
+      box-shadow: 0 0 10px rgba(60, 242, 143, 0.7);
+    }
+
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .chip-link {
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(10, 14, 32, 0.9);
+      color: var(--text-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .chip-link span.icon {
+      opacity: 0.9;
+    }
+
+    .chip-link:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(91, 141, 255, 0.35);
+    }
+
+    .header-bottom {
+      margin-top: 4px;
+    }
+
+    .headline {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      line-height: 1.6;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 830px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    section {
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: rgba(7, 9, 24, 0.96);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 18px 18px 16px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, rgba(255,255,255,0.08), rgba(27,35,70,0.9), rgba(255,255,255,0.02));
+      margin: 6px 0 10px;
+    }
+
+    .text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .pill-accent {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .experience-item,
+    .project-item {
+      margin-bottom: 12px;
+    }
+
+    .experience-header,
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .experience-title,
+    .project-title {
+      font-size: 0.95rem;
+    }
+
+    .experience-meta,
+    .project-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    ul {
+      margin: 4px 0 0 16px;
+      color: var(--text-muted);
+    }
+
+    ul li {
+      font-size: 0.87rem;
+      margin-bottom: 4px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .project-item {
+      padding: 10px 10px 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(61, 70, 122, 0.7);
+      background: radial-gradient(circle at top left, rgba(91, 141, 255, 0.12), #050713);
+    }
+
+    .contact-list {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+    }
+
+    .bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(91, 141, 255, 0.8);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="header-top">
+        <div class="name-block">
+          <h1>Maria Clara Palhares Diniz Braz</h1>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Programadora Python &amp; IA
+          </div>
+        </div>
+        <div class="header-links">
+          <a class="chip-link" href="mailto:palharesmariac@gmail.com">
+            <span class="icon">✉️</span>
+            <span>Email</span>
+          </a>
+          <a class="chip-link" href="tel:+5531995552992">
+            <span class="icon">📱</span>
+            <span>Contato</span>
+          </a>
+          <a class="chip-link" href="https://github.com/Mariacpdb" target="_blank">
+            <span class="icon">🐙</span>
+            <span>GitHub</span>
+          </a>
+          <a class="chip-link" href="https://www.linkedin.com/in/maria-clara-palhares-diniz-braz-a8113a280" target="_blank">
+            <span class="icon">💼</span>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
+      <div class="header-bottom">
+        <p class="headline">
+          Profissional de TI com experiência em <strong>Java, Python, JavaScript, MongoDB e APIs REST</strong>. 
+          Atuação com suporte técnico, desenvolvimento backend, testes de APIs e manipulação de dados. 
+          Participou do <strong>Hackathon Petrobras (2024)</strong> focado em Inteligência Artificial e busca consolidar carreira como 
+          <strong>Programadora Python e Desenvolvedora de IA</strong>, contribuindo em projetos de impacto e inovação.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <!-- Coluna principal -->
+      <div>
+        <section class="card">
+          <h2 class="card-title">Resumo</h2>
+          <div class="divider"></div>
+          <p class="text">
+            Sou desenvolvedora com foco em backend e Inteligência Artificial, com experiência em resolução de problemas técnicos,
+            análise de dados e integração de sistemas. Já atuei com <strong>MongoDB, Postman, APIs REST</strong> e suporte direto a times de desenvolvimento,
+            além de participar de projetos acadêmicos e de inovação envolvendo <strong>Machine Learning</strong> e visualização de dados.
+            Busco oportunidades para evoluir como <strong>Programadora Python &amp; IA</strong> e agregar valor em times que valorizam aprendizado contínuo.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Experiência</h2>
+          <div class="divider"></div>
+
+          <div class="experience-item">
+            <div class="experience-header">
+              <span className="experience-title"><strong>Azapfy</strong> — Analista de Suporte Técnico</span>
+              <span class="experience-meta">TI • MongoDB • APIs</span>
+            </div>
+            <ul>
+              <li>Manipulação de banco de dados <strong>MongoDB</strong> para diagnóstico e correção de problemas.</li>
+              <li>Uso do <strong>Postman</strong> para testes e análise de APIs REST.</li>
+              <li>Atendimento a clientes e times internos, investigando causas raiz e garantindo a estabilidade do sistema.</li>
+              <li>Registro e acompanhamento de chamados, com interface direta com desenvolvimento.</li>
+              <li>Participação em <strong>sprints</strong> e rotinas ágeis de entrega contínua.</li>
+            </ul>
+          </div>
+
+          <div class="experience-item">
+            <div class="experience-header">
+              <span class="experience-title"><strong>MC Celulares</strong> — Assistente Técnica</span>
+              <span class="experience-meta">Suporte • Hardware &amp; Software</span>
+            </div>
+            <ul>
+              <li>Suporte técnico em software e hardware para usuários finais.</li>
+              <li>Diagnóstico e solução de falhas técnicas com foco em agilidade e clareza na comunicação.</li>
+              <li>Organização do espaço, fluxo de atendimento e controle de equipamentos e caixa.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Projetos &amp; Participações</h2>
+          <div class="divider"></div>
+
+          <div class="projects-grid">
+            <div class="project-item">
+              <div class="project-header">
+                <span class="project-title"><strong>APIs REST com Java &amp; Python</strong></span>
+                <span class="project-meta">Backend • Integração</span>
+              </div>
+              <p class="text">
+                Criação de APIs para integração de dados e organização de rotas REST, 
+                com testes de requisições, respostas e tratamento de erros utilizando Postman.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Java</span>
+                <span class="tag">Python</span>
+                <span class="tag">APIs REST</span>
+                <span class="tag">Postman</span>
+              </div>
+            </div>
+
+            <div class="project-item">
+              <div class="project-header">
+                <span class="project-title"><strong>Dashboard Financeiro em Power BI</strong></span>
+                <span class="project-meta">Dados • BI</span>
+              </div>
+              <p class="text">
+                Desenvolvimento de dashboards com DRE, fluxo de caixa e análises vertical e horizontal, 
+                a partir de planilhas financeiras estruturadas.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Power BI</span>
+                <span class="tag">DAX</span>
+                <span class="tag">Modelagem de Dados</span>
+              </div>
+            </div>
+
+            <div class="project-item">
+              <div class="project-header">
+                <span class="project-title"><strong>CRUD de Usuários com Java &amp; Spring Boot</strong></span>
+                <span class="project-meta">Web • Backend</span>
+              </div>
+              <p class="text">
+                Aplicação completa com cadastro, edição e remoção de usuários, integração entre frontend e backend 
+                e uso de arquitetura MVC.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Java</span>
+                <span class="tag">Spring Boot</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">CRUD</span>
+              </div>
+            </div>
+
+            <div class="project-item">
+              <div class="project-header">
+                <span class="project-title"><strong>Integração com Google Maps (Projeto Acadêmico)</strong></span>
+                <span class="project-meta">API • Localização</span>
+              </div>
+              <p class="text">
+                Solução para localização de salas e setores no campus da faculdade, utilizando a API do Google Maps 
+                e recursos de geolocalização.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Google Maps API</span>
+                <span class="tag">JavaScript</span>
+              </div>
+            </div>
+
+            <div class="project-item">
+              <div class="project-header">
+                <span class="project-title"><strong>Hackathon Petrobras 2024 — IA na Energia</strong></span>
+                <span class="project-meta">Inovação • IA</span>
+              </div>
+              <p class="text">
+                Participação em hackathon focado no futuro da indústria de energia, com desenvolvimento de soluções 
+                de Inteligência Artificial, construção de MVP e apresentação técnica para banca avaliadora.
+              </p>
+              <div class="tag-list">
+                <span class="tag pill-accent">Inteligência Artificial</span>
+                <span class="tag">Hackathon</span>
+                <span class="tag">Prototipagem</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Coluna lateral -->
+      <aside>
+        <section class="card">
+          <h2 class="card-title">Skills Técnicas</h2>
+          <div class="divider"></div>
+          <div class="tag-list">
+            <span class="tag pill-accent">Python</span>
+            <span class="tag pill-accent">Java</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">APIs REST</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">Machine Learning (iniciante)</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">Git &amp; GitHub</span>
+            <span class="tag">HTML &amp; CSS</span>
+            <span class="tag">React</span>
+            <span class="tag">Vue.js</span>
+            <span class="tag">Scrum</span>
+            <span class="tag">Kanban</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Formação</h2>
+          <div class="divider"></div>
+          <p class="text">
+            <strong>Engenharia de Software</strong><br />
+            UniBH — Previsão de conclusão: 2027
+          </p>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Perfil &amp; Contato</h2>
+          <div class="divider"></div>
+          <ul class="contact-list">
+            <li><span class="bullet"></span> Belo Horizonte – MG</li>
+            <li><span class="bullet"></span> 📧 <a href="mailto:palharesmariac@gmail.com">palharesmariac@gmail.com</a></li>
+            <li><span class="bullet"></span> 📱 <a href="tel:+5531995552992">(31) 99555-2992</a></li>
+            <li><span class="bullet"></span> 🐙 <a href="https://github.com/Mariacpdb" target="_blank">github.com/Mariacpdb</a></li>
+            <li><span class="bullet"></span> 💼 <a href="https://www.linkedin.com/in/maria-clara-palhares-diniz-braz-a8113a280" target="_blank">LinkedIn</a></li>
+          </ul>
+          <p class="text" style="margin-top: 8px;">
+            Destaques pessoais: raciocínio lógico, organização, comunicação clara e busca constante por aprendizado e inovação em tecnologia.
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="year"></span> • Maria Clara Palhares Diniz Braz — Programadora Python &amp; IA
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
